@@ -10,7 +10,12 @@ def calculate_windmill_feasibility(location: LocationInput):
     lon = location.longitude
 
     wind_score = get_nasa_wind_speed_data(lat, lon)
-    slope_score=max(1.0 - (get_slope(lat, lon) / 15.0), 0.0) if get_slope(lat, lon) <= 15 else 0.0
+    
+    # Fix: get_slope() returns normalized value [0,1], we need to convert back to degrees
+    # then normalize by reasonable windmill slope threshold (15 degrees)
+    raw_slope = get_slope(lat, lon) * 45  # Convert back to degrees
+    slope_score = max(1.0 - (raw_slope / 15.0), 0.0) if raw_slope <= 15 else 0.0
+    
     ndvi_data = get_ndvi_data(lat, lon, 2000)
     land_score = ndvi_data["barren_cover"] if ndvi_data and ndvi_data["barren_cover"] is not None else 0.0
 

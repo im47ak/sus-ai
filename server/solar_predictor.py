@@ -29,12 +29,36 @@ def train_catboost(df):
     model.fit(X_train, y_train)
     return model
 
-def predict_solar(input_data: LocationInput):
+
+def predict_solar(input_data: LocationInput, model_mode: str = "train"):
+    from catboost import CatBoostRegressor
+    import os
+    import logging
+
+    logger = logging.getLogger(__name__)
     df = get_nasa_solar_data(input_data.latitude, input_data.longitude)
     if df is None:
         return {"message": "Failed to fetch NASA data."}
 
-    model = train_catboost(df)
+    model = None
+    if model_mode == "pretrained":
+        # Try to load pretrained model
+        model_path = os.path.join(os.path.dirname(__file__), "catboost_info", "catboost_model.cbm")
+        if os.path.exists(model_path):
+            try:
+                model = CatBoostRegressor()
+                model.load_model(model_path)
+                logger.info(f"Loaded pretrained CatBoost model from {model_path}")
+            except Exception as e:
+                logger.error(f"Failed to load pretrained CatBoost model: {e}")
+                return {"message": f"Failed to load pretrained model: {e}"}
+        else:
+            logger.error(f"Pretrained model file not found at {model_path}")
+            return {"message": "Pretrained model file not found."}
+    else:
+        # Train on-the-fly
+        model = train_catboost(df)
+
     target_year = 2024
     data_points = df[df['Year'] == target_year]
     if data_points.empty:

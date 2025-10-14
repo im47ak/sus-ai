@@ -44,6 +44,7 @@ function Map() {
   const [suggestions, setSuggestions] = useState([]);
   const [searchLoading, setSearchLoading] = useState(false);
   const [selectedPlaceName, setSelectedPlaceName] = useState('');
+  const [modelMode, setModelMode] = useState('train'); // 'train' or 'pretrained'
   const navigate = useNavigate();
   const mapRef = useRef(null);
   const searchTimeoutRef = useRef(null);
@@ -155,17 +156,15 @@ function Map() {
     try {
       const response = await axios.post(
         'http://localhost:8000/sustainability-result',
-        { latitude: lat, longitude: lng },
+        { latitude: lat, longitude: lng, model_mode: modelMode },
         { headers: { 'Content-Type': 'application/json' } }
       );
-      
       // Create a selected area object to pass with navigation state
       const selectedArea = {
         latitude: lat,
         longitude: lng,
         placeName: selectedPlaceName || searchInput || 'Selected Location'
       };
-      
       // Navigate to the result page with both API response data and selected area info
       navigate('/result', { 
         state: { 
@@ -225,10 +224,33 @@ function Map() {
               </div>
             </div>
             
-            {/* Right side buttons */}
-            <div className="absolute right-0 top-1/2 transform -translate-y-1/2 flex space-x-4">
-              <button className="px-4 py-2 text-sm rounded hover:bg-[#1e0a30] transition-colors">Sign In</button>
-              <button className="px-4 py-2 text-sm bg-[#1e0a30] text-white rounded hover:bg-[#2d1b4e] transition-colors">Sign Up</button>
+            {/* Right side: Model mode toggle */}
+            <div className="absolute right-0 top-1/2 transform -translate-y-1/2 flex items-center space-x-4">
+              <span className="text-gray-300 text-sm mr-2">Model Mode:</span>
+              <div className="flex items-center bg-[#1e0a30] rounded px-2 py-1">
+                <label className="flex items-center cursor-pointer mr-2">
+                  <input
+                    type="radio"
+                    name="modelMode"
+                    value="train"
+                    checked={modelMode === 'train'}
+                    onChange={() => setModelMode('train')}
+                    className="form-radio text-[#7c3aed] mr-1"
+                  />
+                  <span className="text-gray-200 text-xs">Train for this location</span>
+                </label>
+                <label className="flex items-center cursor-pointer">
+                  <input
+                    type="radio"
+                    name="modelMode"
+                    value="pretrained"
+                    checked={modelMode === 'pretrained'}
+                    onChange={() => setModelMode('pretrained')}
+                    className="form-radio text-[#7c3aed] mr-1"
+                  />
+                  <span className="text-gray-200 text-xs">Use Pretrained Model</span>
+                </label>
+              </div>
             </div>
           </div>
         </nav>
