@@ -68,11 +68,11 @@ html, body {
   background-size: 300% 300%;
   background-image: linear-gradient(
     -45deg,
-    #10b981 0%,
-    #0ea5e9 25%,
-    #8b5cf6 50%,
-    #ec4899 75%,
-    #10b981 100%
+    #9b84d4 0%,
+    #b693e0 25%,
+    #c5a8eb 50%,
+    #a17cd6 75%,
+    #9b84d4 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
