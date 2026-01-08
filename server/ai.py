@@ -12,7 +12,7 @@ configure(api_key=api_key)
 def analyze_with_gemini(data: dict) -> str:
     """Analyze sustainability data using Gemini 2.0 Flash and return recommendations."""
     try:
-        model = GenerativeModel("gemini-2.0-flash")
+        model = GenerativeModel("gemini-2.5-flash")
         
         # Format the data as a prompt
         prompt = f"""
