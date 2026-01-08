@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react';
-import AboutModal from './AboutModal';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import axios from 'axios';
@@ -35,7 +34,6 @@ function ChangeMapView({ center, zoom }) {
 
 function Map() {
   const [position, setPosition] = useState([12.971599, 77.594566]); // Bengaluru
-  const [aboutOpen, setAboutOpen] = useState(false);
   const [mapCenter, setMapCenter] = useState([12.971599, 77.594566]); // Separate state for map center
   const [mapZoom, setMapZoom] = useState(13);
   const [latitude, setLatitude] = useState('');
@@ -216,12 +214,7 @@ function Map() {
           <div className="container mx-auto relative">
             {/* Left side buttons */}
             <div className="absolute left-0 top-1/2 transform -translate-y-1/2">
-              <button
-                className="px-4 py-2 text-sm rounded hover:bg-[#1e0a30] transition-colors"
-                onClick={() => setAboutOpen(true)}
-              >
-                About Us
-              </button>
+              <button className="px-4 py-2 text-sm rounded hover:bg-[#1e0a30] transition-colors">About Us</button>
             </div>
             
             {/* Perfectly centered title */}
@@ -280,7 +273,7 @@ function Map() {
               className="text-xl md:text-2xl mb-10 text-gray-300 font-extralight"
               style={{ letterSpacing: '0.02em' }}
             >
-              Search a place or pin on the map to analyze the area's sustainability
+              Draw a rectangle or pin on the map to analyze the area's sustainability
             </p>
             <div className="flex flex-col items-center">
               <button
@@ -453,8 +446,7 @@ function Map() {
             </div>
           )}
         </section>
-      <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
-    </div>
+      </div>
     </>
   );
 }
